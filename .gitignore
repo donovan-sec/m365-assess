@@ -29,3 +29,6 @@ Thumbs.db
 *.temp
 ScubaGear/
 package-lock.json
+
+# Local Claude Code config
+.claude/
