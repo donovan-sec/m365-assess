@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      # No test or lint script is configured. Syntax-check the sources and
+      # exercise yargs through the CLI help and version paths.
+      - name: Syntax-check
+        run: |
+          node --check audit.js
+          for f in lib/*.js; do
+            node --check "$f"
+          done
+
+      - name: CLI help and version
+        run: |
+          node audit.js --help
+          node audit.js --version
+
+      - name: Dependency audit
+        run: npm audit

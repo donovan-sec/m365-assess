@@ -14,10 +14,10 @@
   "dependencies": {
     "docxtemplater": "^3.50.0",
     "pizzip": "^3.1.7",
-    "yargs": "^17.7.2"
+    "yargs": "^18.2.1"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0"
   },
   "keywords": [
     "microsoft365",
